@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-HK"><head><meta charset="utf-8">
 <title>香港迷你遊戲廳</title>
-<meta name="description" content="六隻香港味小遊戲，撳入去就玩。">
+<meta name="description" content="七隻香港味小遊戲，撳入去就玩。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
 <style>
@@ -14,22 +14,23 @@ main{padding:14px 16px 40px;display:grid;grid-template-columns:repeat(2,minmax(0
 a.g{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:var(--c)}a.g:focus-visible,#back:focus-visible{outline:4px solid light-dark(#1f7ae0,#fff);outline-offset:3px}
 .g img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.g b{font-size:21px;line-height:1.2;font-weight:900;padding:12px 14px 0}.g span{padding:4px 14px 14px;font-size:15px;line-height:1.4}
 .wide{grid-column:1/-1}.wide img{aspect-ratio:16/10}
-@media(min-width:760px){main{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.wide{grid-column:auto}.g img,.wide img{aspect-ratio:4/3}.g b{font-size:24px}}
+@media(min-width:760px){main{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g img{aspect-ratio:4/3}.wide img{aspect-ratio:3/1;object-position:50% 45%}.g b{font-size:24px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.g img{transition:scale .2s}.g:hover img{scale:1.04}}
 #play{position:fixed;inset:0;display:flex;flex-direction:column;background:#1a0a10}#play[hidden]{display:none}#back{flex:none;min-height:44px;border:0;background:var(--red);color:#fff;font:900 16px "Chiron GoRound TC",sans-serif;text-align:start;padding:0 16px;cursor:pointer}iframe{flex:1;width:100%;border:0}
 </style></head><body>
-<header><div><h1>香港迷你遊戲廳</h1><p>六隻小遊戲，撳張圖就開始玩！</p></div></header>
+<header><div><h1>香港迷你遊戲廳</h1><p>七隻小遊戲，撳張圖就開始玩！</p></div></header>
 <main id="list"></main>
 <div id="play" hidden><button id="back">返遊戲廳</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),G=[
  ['racing','香港車神','避的士、掟魚蛋，同朋友連線鬥車','#5a2a7a','wide'],
+ ['bakery','港式麵包舖','搓麵糰，整菠蘿包、墨西哥包、香腸包','#1f5c48'],
  ['snack','香港小食檔','燒賣、魚蛋、腸粉，小心走鬼！','#a81522'],
  ['tea','手搖飲品店','搖電話、倒奶茶','#0f5f6c'],
  ['pancake','班戟小店','拋起個班戟，啱啱好先接','#2f3b8f'],
  ['crepe','可麗餅小店','掃勻麵糊，加料再摺靚佢','#6a2f24'],
- ['souffle','疏乎厘鬥高','打起蛋白，焗到 12 cm 高','#3450b8','wide']];
+ ['souffle','疏乎厘鬥高','打起蛋白，焗到 12 cm 高','#3450b8']];
 $('list').innerHTML=G.map(([id,n,d,c,w])=>`<a class="g ${w||''}" id="g-${id}" href="#${id}" style="--c:${c}"><img src="${id}/cover.jpg" alt=""><b>${n}</b><span>${d}</span></a>`).join('');
 // the open game is the page's hash, so the phone's own Back button returns here too
 let now='';function show(){const id=location.hash.slice(1),g=G.find(q=>q[0]===id),old=$('play').querySelector('iframe');if(old&&now===id)return;old?.remove();$('play').hidden=!g;$('list').inert=!!g;document.body.style.overflow=g?'hidden':'';document.title=g?g[1]:'香港迷你遊戲廳';if(!g){if(now)$('g-'+now)?.focus({preventScroll:true});now='';return}now=id;
