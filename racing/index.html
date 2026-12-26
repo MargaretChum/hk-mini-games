@@ -58,7 +58,7 @@ function build(i){const t=TR[i],r=rngOf(t.seed),cur=[],hy=[];let y=0;const ease=
  add(20,40,20,0,0);while(cur.length<1180){const c=(r()<.5?-1:1)*(r()<.2?0:.35+r()*.65)*t.bend,up=(r()-.5)*2*t.hill*SL*.9;add(25+r()*20|0,25+r()*45|0,25+r()*20|0,c,y+up<-4000||y+up>9000?-up:up)}add(30,60,30,0,-y);
  const N=cur.length,L=N*SL,deco=Array.from({length:N},()=>[]),cars=[],boxes=[],pads=[];
  for(let k=4;k<N;k+=t.kinds[0]==='block'?5:4)for(const s of[-1,1]){const kind=t.kinds[r()*4|0],o=kind==='block'?1.95:kind==='lamp'?1.18:1.35+r()*1.1;if(i===0&&s>0&&kind==='block')continue;deco[k].push({k:kind,v:r()*6|0,x:s*o,s})}
- for(let k=70;k<N-40;k+=26)cars.push({z:k*SL,l:r()*3|0,k:['taxi','taxi','van','gvan','bus'][r()*5|0]});
+ for(let k=90;k<N-40;k+=52)cars.push({z:k*SL,l:r()*3|0,k:['taxi','taxi','van','gvan','bus'][r()*5|0]});
  for(let k=1;k<=6;k++)for(const x of[-.62,0,.62])boxes.push({z:Math.floor(N*(k-.5)/6)*SL,x});
  for(let k=1;k<=5;k++)pads.push({z:Math.floor(N*(k-.2)/5.2)*SL,x:[-.62,0,.62][r()*3|0]});
  return{...t,i,N,L,cur,hy,deco,cars,boxes,pads}}
