@@ -1,0 +1,21 @@
+{
+ "name": "三分鐘貓教練",
+ "short_name": "貓教練",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#8ed4f2",
+ "theme_color": "#8ed4f2",
+ "icons": [
+  {
+   "src": "cat-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "cat-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
